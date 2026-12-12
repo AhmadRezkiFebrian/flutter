@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E7A4A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<title>Bookking Futsal — Booking Lapangan Futsal Online</title>
+<meta name="description" content="Bookking Futsal - Booking lapangan futsal online. Cari lapangan berdasarkan nama, lokasi, dan tipe permukaan, lihat carousel promo, lalu booking dalam hitungan detik. Versi HTML statis untuk GitHub Pages (tanpa server/database).">
+<style>
+:root{
+  --bg:#F6F8F7; --dark:#10281E; --green:#0E7A4A; --green-d:#07271E;
+  --green-mid:#14503A; --green-light:#EAF5EF; --green-soft:#F2F7F4;
+  --border:#E5ECE9; --border2:#DCE8E1; --muted:#64748B; --slate:#334155;
+  --orange:#F97316; --red:#DC2626; --amber:#D97706; --blue:#2563EB;
+  --radius:20px; --shadow:0 6px 16px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--dark)}
+img{display:block}
+.wrap{max-width:1248px;margin:0 auto;padding:0 24px}
+.hidden{display:none!important}
+.ic{font-style:normal;line-height:1}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:12px;padding:12px 20px;font-size:15px;transition:.15s;justify-content:center}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#0b653d}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:#ea580c}
+.btn-outline{border:1px solid var(--border2);color:var(--slate);background:#fff}
+.btn-outline:hover{background:var(--green-soft)}
+.btn-outline-red{border:1px solid var(--red);color:var(--red);background:#fff}
+.btn-text{color:var(--green);padding:10px 14px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-sm{padding:9px 16px;font-size:14px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
+.icon-btn:hover{background:var(--green-soft)}
+
+/* ---------- Navbar ---------- */
+.navbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.navbar-in{height:72px;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;cursor:pointer}
+.logo-box{width:40px;height:40px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px}
+.logo .g{color:var(--green)}
+.nav-menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav-item{padding:10px 12px;border-radius:10px;font-size:15px;font-weight:600;color:var(--slate)}
+.nav-item:hover,.nav-item.active{background:var(--green-light);color:var(--green)}
+.nav-item.active{font-weight:700}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;cursor:pointer}
+.avatar.admin{background:var(--orange)}
+.mobile-auth{display:none;margin-left:auto;align-items:center;gap:2px}
+
+/* ---------- Bottom nav mobile ---------- */
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav .row{display:flex;height:66px}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;font-weight:600}
+.bn-item .ic{font-size:21px;padding:4px 16px;border-radius:999px}
+.bn-item.active{color:var(--green);font-weight:700}
+.bn-item.active .ic{background:var(--green-light)}
+
+/* ---------- Hero carousel: kecil, tinggi sama di desktop & mobile ---------- */
+.carousel{position:relative;border-radius:14px;overflow:hidden;height:260px;background:#0B3D2A}
+.car-track{display:flex;height:100%;transition:transform .55s ease-in-out}
+.car-slide{min-width:100%;position:relative;height:100%}
+.car-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;color:rgba(255,255,255,.25);background:#0B3D2A}
+.car-grad{position:absolute;inset:0;background:linear-gradient(to right,rgba(4,21,14,.82),rgba(4,21,14,.45) 55%,transparent)}
+.car-content{position:absolute;inset:0;display:flex;align-items:center;padding:14px 72px 28px 52px}
+.car-inner{max-width:480px}
+.car-badge{display:inline-block;background:#B6F09C;color:var(--dark);font-size:11px;font-weight:800;letter-spacing:.4px;padding:5px 10px;border-radius:999px}
+.car-title{color:#fff;font-size:26px;line-height:1.15;font-weight:800;margin-top:10px}
+.car-sub{color:rgba(255,255,255,.9);font-size:14px;line-height:1.4;margin-top:6px}
+.car-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.car-actions .btn{padding:10px 18px;font-size:14px}
+.btn-car-outline{border:1px solid rgba(255,255,255,.7);color:#fff;padding:12px 18px}
+.btn-car-outline:hover{background:rgba(255,255,255,.12)}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--dark);font-size:19px;font-weight:800;z-index:3;display:flex;align-items:center;justify-content:center}
+.car-arrow:hover{background:#fff}
+.car-prev{left:12px}.car-next{right:12px}
+.car-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:3}
+.car-dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.55);transition:.25s}
+.car-dot.active{width:28px;background:#B6F09C}
+
+/* ---------- Stats ---------- */
+.stats{margin-top:28px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px 16px;display:flex}
+.stat{flex:1;text-align:center}
+.stat+.stat{border-left:1px solid var(--border)}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--green)}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* ---------- Sections ---------- */
+.section{padding:48px 0 64px}
+.sec-title{font-size:32px;font-weight:800}
+.sec-sub{color:var(--muted);line-height:1.55;max-width:640px;margin-top:10px}
+.sec-center{text-align:center}
+.sec-center .sec-sub{margin-left:auto;margin-right:auto}
+
+/* ---------- Search ---------- */
+.search-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 20px rgba(0,0,0,.05);padding:20px;margin-top:24px}
+.search-row{display:flex;gap:12px}
+.search-box{flex:1;position:relative}
+.search-box input{width:100%;padding:16px 44px 16px 46px;border:1px solid var(--border2);border-radius:14px;background:var(--green-soft);outline:none}
+.search-box input:focus{border-color:var(--green);border-width:1.6px}
+.search-box .s-ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--green);font-size:19px}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--muted)}
+.search-clear:hover{background:#fff}
+.filter-row{display:flex;gap:16px;margin-top:16px;align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--border2);background:#fff;font-weight:600;font-size:14px;color:var(--slate)}
+.chip:hover{background:var(--green-soft)}
+.chip.sel{background:var(--green);border-color:var(--green);color:#fff}
+.sort-box{min-width:210px}
+.sort-box label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.sort-box select{width:100%;padding:12px 16px;border:1px solid var(--border2);border-radius:14px;background:var(--green-soft);outline:none}
+.count-row{display:flex;align-items:center;gap:10px;margin-top:20px;color:#475569;font-weight:600}
+.q-chip{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid var(--border2);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px}
+.q-chip button{width:20px;height:20px;border-radius:50%;background:#fff;font-size:12px;line-height:1}
+
+/* ---------- Venue grid & card ---------- */
+.venue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}
+.venue-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.venue-card:hover{border-color:var(--green);box-shadow:0 8px 28px rgba(14,122,74,.15)}
+.v-img{position:relative;height:175px;background:linear-gradient(135deg,#0E7A4A,#07271E);overflow:hidden}
+.v-img img{width:100%;height:100%;object-fit:cover}
+.v-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;color:rgba(255,255,255,.35)}
+.v-badge{position:absolute;top:12px;left:12px;background:rgba(16,40,30,.8);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;z-index:2}
+.v-disc{position:absolute;bottom:12px;left:12px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;z-index:2}
+.v-fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#fff;font-size:19px;z-index:2;color:var(--dark);display:flex;align-items:center;justify-content:center}
+.v-fav.on{color:#E11D48}
+.v-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.v-name{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-loc{color:var(--muted);font-size:13px;margin-top:6px;display:flex;gap:4px;align-items:center}
+.v-loc .ic{color:var(--green);font-size:15px}
+.v-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:14px;align-items:center}
+.v-meta .star{color:#F59E0B}
+.v-meta .rev{color:var(--muted);font-size:13px}
+.v-meta .clock{color:var(--muted);font-size:13px}
+.v-fac{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fac{background:var(--green-soft);color:#475569;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px}
+.v-foot{border-top:1px solid var(--border);margin-top:auto;padding-top:14px;display:flex;align-items:flex-end;gap:10px}
+.v-foot .from{font-size:12px;color:var(--muted)}
+.v-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.v-old{font-size:13px;color:#94A3B8;text-decoration:line-through}
+.v-new{font-size:17px;font-weight:800;color:var(--green)}
+.v-per{font-size:12px;color:var(--muted)}
+.v-book{margin-left:auto}
+.empty-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);text-align:center;padding:56px 24px;margin-top:16px}
+.empty-box .big{font-size:56px;color:#94A3B8}
+.empty-box h3{font-size:20px;font-weight:800;margin:16px 0 8px}
+.empty-box p{color:var(--muted)}
+
+/* ---------- Cara booking / promo / tentang ---------- */
+.how-bg{background:var(--green-light)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.how-card{background:#fff;border:1px solid #DDEBE3;border-radius:var(--radius);padding:26px}
+.how-top{display:flex;align-items:flex-start}
+.how-ic{width:52px;height:52px;border-radius:16px;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:26px}
+.how-num{margin-left:auto;font-size:36px;font-weight:800;color:#DCEFE4}
+.how-card h3{font-size:19px;font-weight:800;margin:18px 0 8px}
+.how-card p{color:var(--muted);line-height:1.55}
+.promo{background:linear-gradient(135deg,#07271E,#0E7A4A);border-radius:24px;padding:44px;display:flex;gap:40px;align-items:center}
+.promo-badge{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;padding:6px 12px;border-radius:999px}
+.promo h2{color:#fff;font-size:36px;line-height:1.2;font-weight:800;margin-top:18px}
+.promo p{color:rgba(255,255,255,.85);line-height:1.55;margin-top:12px}
+.promo-code{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:20px;min-width:260px;color:#fff}
+.promo-code small{color:rgba(255,255,255,.7)}
+.promo-code .code{font-size:28px;font-weight:800;letter-spacing:2px;margin:6px 0 14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-img{border-radius:24px;height:360px;background:linear-gradient(135deg,#0E7A4A,#07271E);overflow:hidden;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img .v-fallback{font-size:80px}
+.about-points{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.about-points li{list-style:none;display:flex;gap:10px;color:var(--slate);font-size:15px}
+.about-points .ic{color:var(--green);font-size:20px}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--green-d);color:#A7C4B5}
+.footer-in{padding:48px 0}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:40px}
+.foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:19px;font-weight:800}
+.foot-logo{width:38px;height:38px;border-radius:11px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:22px}
+.footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+.foot-link{display:block;padding:5px 0;cursor:pointer}
+.foot-link:hover{color:#B6F09C}
+.foot-info{display:flex;gap:10px;padding:5px 0;align-items:center}
+.foot-info .ic{color:#B6F09C}
+.foot-bottom{border-top:1px solid var(--green-mid);margin-top:40px;padding-top:18px;font-size:13px}
+
+/* ---------- Sub pages (payment/transactions/login) ---------- */
+.topbar{background:#fff;border-bottom:1px solid var(--border)}
+.topbar-in{height:60px;display:flex;align-items:center;gap:6px}
+.topbar h1{font-size:19px;font-weight:800}
+.topbar .right{margin-left:auto;display:flex;gap:4px}
+.page-narrow{max-width:920px;margin:0 auto;padding:24px 24px 40px}
+.page-login{max-width:440px;margin:0 auto;padding:24px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.card h2{font-size:18px;font-weight:800}
+.card-head{display:flex;align-items:center;gap:10px}
+.card-head .sp{flex:1}
+.info-row{display:flex;gap:8px;align-items:flex-start;padding-bottom:6px;color:var(--slate)}
+.info-row .ic{color:var(--green);font-size:18px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.status-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid}
+.status-chip i{width:7px;height:7px;border-radius:50%;background:currentColor;display:block}
+.st-pending{color:var(--amber);background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.35)}
+.st-waiting{color:var(--blue);background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.35)}
+.st-paid,.st-confirmed{color:var(--green);background:rgba(14,122,74,.12);border-color:rgba(14,122,74,.35)}
+.st-rejected{color:var(--red);background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.35)}
+.st-cancelled{color:var(--muted);background:rgba(100,116,139,.12);border-color:rgba(100,116,139,.35)}
+.st-completed{color:var(--blue);background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.35)}
+
+/* Metode pembayaran */
+.method-tile{display:flex;gap:14px;align-items:center;border:1px solid var(--border2);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;background:#fff;width:100%;text-align:left}
+.method-tile .ic{font-size:26px;color:var(--muted)}
+.method-tile.sel{background:var(--green-light);border:2px solid var(--green)}
+.method-tile.sel .ic{color:var(--green)}
+.method-tile.dis{cursor:default}
+.method-tile b{font-size:16px;display:block}
+.method-tile span{font-size:13px;color:var(--muted)}
+.method-tile .radio{margin-left:auto;font-size:20px;color:#94A3B8}
+.method-tile.sel .radio{color:var(--green)}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--slate);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid var(--border2);border-radius:12px;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.va-code{font-size:22px;font-weight:800;letter-spacing:1.2px;word-break:break-all}
+.qr-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;width:fit-content;margin:0 auto}
+.qr-box canvas{display:block}
+.alert-red{background:#FEE2E2;border:1px solid var(--red);color:#991B1B;border-radius:12px;padding:14px;display:flex;gap:10px}
+.alert-green-note{color:var(--green);display:flex;gap:6px;align-items:center}
+.price-row{display:flex;justify-content:space-between;gap:12px;color:#475569;padding:4px 0}
+.price-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);margin-top:10px;padding-top:16px}
+.price-total b{font-size:22px;color:var(--green)}
+.proof-img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;cursor:pointer}
+.proof-file{background:var(--green-soft);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}
+.picked-file{background:var(--green-soft);border:1px solid var(--border2);border-radius:12px;padding:14px;display:flex;gap:10px;align-items:center}
+.btn-row{display:flex;gap:12px}
+.btn-row .btn{flex:1}
+.stack-btns{display:flex;flex-direction:column;gap:10px}
+
+/* ---------- Karcis / ticket ---------- */
+.ticket{border:2px solid var(--green);border-radius:18px;overflow:hidden;background:#fff}
+.ticket-head{background:var(--green-light);padding:16px 18px;display:flex;align-items:center;gap:12px}
+.ticket-ic{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.ticket-head h3{font-size:17px;font-weight:800;letter-spacing:.6px}
+.ticket-head p{font-size:13px;color:var(--muted)}
+.badge-lunas{margin-left:auto;background:var(--green);color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;padding:6px 12px;border-radius:999px;display:inline-flex;gap:4px;align-items:center;flex:none}
+.dashed{border-top:2px dashed #B9D8C6}
+.ticket-body{padding:18px;display:flex;gap:20px;align-items:flex-start}
+.ticket-details{flex:1;min-width:0}
+.ticket-details h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.t-row{display:flex;gap:8px;padding-bottom:8px;font-size:14px}
+.t-row .lb{width:118px;flex:none;color:var(--muted);font-size:13px}
+.t-row .vl{font-weight:600}
+.t-row .vl.bold{color:var(--green);font-weight:800}
+.ticket-stub{width:180px;flex:none;background:var(--green-soft);border:1px solid var(--border2);border-radius:14px;padding:14px;text-align:center}
+.ticket-stub .code{font-size:13px;font-weight:800;letter-spacing:.6px;margin-top:10px;word-break:break-all}
+.ticket-stub .trx{font-size:12px;color:var(--muted)}
+.ticket-note{padding:14px 18px 18px;display:flex;gap:8px;color:var(--muted);font-size:13px;line-height:1.5}
+.ticket-note .ic{color:var(--green);font-size:18px}
+.ticket-strip{margin-top:14px;background:var(--green-light);border:1px solid var(--green);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;width:100%}
+.ticket-strip .ic{color:var(--green);font-size:28px}
+.ticket-strip b{color:var(--dark)}
+
+/* ---------- Transactions ---------- */
+.user-head{display:flex;gap:14px;align-items:center}
+.user-head .avatar{width:48px;height:48px;font-size:16px;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--border2);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{padding:10px 20px;font-weight:600;color:var(--slate);display:inline-flex;gap:8px;align-items:center}
+.seg button.sel{background:var(--green);color:#fff}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fchip{padding:7px 16px;border-radius:999px;border:1px solid var(--border2);background:#fff;font-weight:600;font-size:14px;color:var(--slate)}
+.fchip.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.txn-card{background:#fff;border:1px solid var(--border);border-radius:16px;margin-bottom:14px;cursor:pointer}
+.txn-card .in{padding:18px}
+.txn-top{display:flex;gap:10px;align-items:flex-start}
+.txn-top h3{font-size:16px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.meta-chip{display:inline-flex;gap:5px;align-items:center;background:var(--green-soft);color:#475569;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px}
+.txn-foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.txn-foot .tot{font-size:18px;font-weight:800;color:var(--green)}
+.txn-foot .chev{color:#94A3B8;font-size:22px}
+.lock-box{text-align:center;padding:60px 24px}
+.lock-box .big{font-size:64px;color:#94A3B8}
+.lock-box h2{font-size:20px;font-weight:800;margin:16px 0 8px}
+.lock-box p{color:var(--muted);max-width:420px;margin:0 auto 20px;line-height:1.55}
+
+/* ---------- Login ---------- */
+.login-card{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.08);padding:28px}
+.login-logo{width:56px;height:56px;border-radius:16px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto}
+.login-card h2{text-align:center;font-size:24px;font-weight:800;margin:16px 0 6px}
+.login-card .sub{text-align:center;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.login-card .field{margin-top:14px}
+.pwd-wrap{position:relative}
+.pwd-wrap input{padding-right:48px}
+.pwd-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:19px;width:36px;height:36px}
+.err-box{background:#FEE2E2;border:1px solid var(--red);color:#991B1B;border-radius:12px;padding:12px;display:flex;gap:8px;margin-top:14px;font-size:13px}
+.demo-label{font-size:13px;font-weight:700;color:#475569;margin-top:16px}
+.demo-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn-tonal{background:#DCEFE4;color:var(--dark)}
+.btn-tonal:hover{background:#c9e7d6}
+.fineprint{font-size:12px;color:#94A3B8;text-align:center;line-height:1.5;margin-top:12px}
+
+/* ---------- Modal & toast ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(4,21,14,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:20px;max-width:480px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.modal h3{font-size:19px;font-weight:800;margin-bottom:14px}
+.modal .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.slot-chips{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:8px 16px;border-radius:999px;border:1px solid var(--border2);background:#fff;font-weight:600;color:var(--slate)}
+.slot.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.modal .field{margin-top:16px}
+.estimate{background:var(--green-soft);border-radius:12px;padding:14px;margin-top:18px}
+.estimate .row{display:flex;justify-content:space-between;padding:3px 0;color:#475569;font-size:14px}
+.estimate .row b{color:var(--green)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:24px;background:var(--dark);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;font-size:14px;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,560px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.has-bottomnav .toast{bottom:84px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1120px){
+  /* Navbar tetap tampil di mobile: baris atas logo+auth,
+     baris kedua menu yang bisa di-scroll horizontal */
+  .navbar-in{height:auto;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:12px}
+  .nav-menu{display:flex;order:3;width:100%;margin-left:0;overflow-x:auto;padding-top:10px;border-top:1px solid var(--border);scrollbar-width:none}
+  .nav-menu::-webkit-scrollbar{display:none}
+  .nav-menu .nav-item,.nav-menu .btn{flex:none}
+  .nav-menu .icon-btn{display:none}
+  .auth-desktop{display:none}
+  .mobile-auth{display:flex}
+  body.has-bottomnav .bottom-nav{display:block}
+  body.has-bottomnav main{padding-bottom:76px}
+}
+@media(max-width:900px){
+  .venue-grid{grid-template-columns:repeat(2,1fr)}
+  .how-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .promo{flex-direction:column;align-items:flex-start;padding:28px}
+  .promo h2{font-size:26px}
+}
+@media(max-width:719px){
+  .search-row .btn{display:none}
+  .filter-row{flex-direction:column}
+  .sort-box{width:100%}
+  .stats{flex-wrap:wrap}
+  .stat{flex:1 1 40%;padding:8px 0}
+  .stat:nth-child(3){border-left:none}
+}
+@media(max-width:639px){
+  .wrap{padding:0 16px}
+  /* Tinggi carousel tetap 260px — sama persis dengan desktop */
+  .car-content{padding:14px 48px 28px}
+  .car-title{font-size:22px}
+  .car-sub{font-size:13px}
+  .car-arrow{width:34px;height:34px;font-size:16px}
+  .car-prev{left:8px}.car-next{right:8px}
+  .car-dots{bottom:10px}
+  .venue-grid{grid-template-columns:1fr}
+  .sec-title{font-size:26px}
+  .ticket-body{flex-direction:column}
+  .ticket-stub{margin:0 auto}
+  .btn-row{flex-direction:column}
+  .page-narrow,.page-login{padding:16px 16px 32px}
+  .card{padding:18px}
+}
+@media print{
+  .navbar,.bottom-nav,.topbar,.toast,.modal-back{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR (desktop/mobile atas) ================= -->
+<header class="navbar" id="mainNavbar">
+  <div class="wrap navbar-in">
+    <div class="logo" data-action="go-section" data-to="beranda">
+      <span class="logo-box ic">⚽</span><span>Bookking<span class="g"> Futsal</span></span>
+    </div>
+    <nav class="nav-menu" id="topMenu">
+      <button class="nav-item" data-action="go-section" data-to="beranda">Beranda</button>
+      <button class="nav-item" data-action="go-section" data-to="lapangan">Lapangan</button>
+      <button class="nav-item" data-action="go-section" data-to="cara">Cara Booking</button>
+      <button class="nav-item" data-action="go-section" data-to="promo">Promo</button>
+      <button class="nav-item" data-action="go-section" data-to="tentang">Tentang</button>
+      <button class="icon-btn" title="Cari lapangan" data-action="go-search">🔍</button>
+      <span class="auth-desktop" id="authDesktop"></span>
+      <button class="btn btn-orange btn-sm" data-action="go-section" data-to="lapangan">Booking Sekarang</button>
+    </nav>
+    <div class="mobile-auth" id="authMobile"></div>
+  </div>
+</header>
+
+<!-- ================= BOTTOM NAV MOBILE ================= -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="row">
+    <button class="bn-item" data-action="go-section" data-to="beranda"><span class="ic">🏠</span>Beranda</button>
+    <button class="bn-item" data-action="go-section" data-to="lapangan"><span class="ic">⚽</span>Lapangan</button>
+    <button class="bn-item" data-action="go-section" data-to="cara"><span class="ic">📅</span>Booking</button>
+    <button class="bn-item" data-action="go-section" data-to="promo"><span class="ic">🏷️</span>Promo</button>
+    <button class="bn-item" data-action="go-section" data-to="tentang"><span class="ic">ℹ️</span>Tentang</button>
+  </div>
+</nav>
+
+<main>
+<noscript><div class="wrap" style="padding-top:24px"><div class="card" style="text-align:center;padding:32px">
+  <h2 style="font-size:20px;font-weight:800;margin-bottom:8px">JavaScript diperlukan</h2>
+  <p class="muted">Bookking Futsal versi GitHub Pages membutuhkan JavaScript untuk booking, pembayaran, dan karcis. Aktifkan JavaScript lalu muat ulang halaman.</p>
+</div></div></noscript>
+<!-- ============================================================ -->
+<!-- ====================== VIEW: BERANDA ======================= -->
+<!-- ============================================================ -->
+<div id="view-home">
+  <div class="wrap">
+    <div style="height:24px"></div>
+    <!-- Carousel hero (ukuran kecil, sama seperti versi Flutter) -->
+    <section class="carousel" id="heroCarousel" aria-label="Carousel promo">
+      <div class="car-track" id="carTrack"></div>
+      <button class="car-arrow car-prev" id="carPrev" aria-label="Slide sebelumnya">‹</button>
+      <button class="car-arrow car-next" id="carNext" aria-label="Slide berikutnya">›</button>
+      <div class="car-dots" id="carDots"></div>
+    </section>
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat"><b>120+</b><span>Lapangan Mitra</span></div>
+      <div class="stat"><b>25</b><span>Kota di Indonesia</span></div>
+      <div class="stat"><b>50rb+</b><span>Pemain Terdaftar</span></div>
+      <div class="stat"><b>4.9/5</b><span>Rating Pengguna</span></div>
+    </div>
+  </div>
+
+  <!-- Pencarian + lapangan -->
+  <section class="wrap section" id="sec-lapangan" style="padding-bottom:16px">
+    <h2 class="sec-title">Temukan Lapangan Favoritmu</h2>
+    <p class="sec-sub">Cari berdasarkan nama, lokasi, atau tipe permukaan. Hasil diperbarui secara langsung saat kamu mengetik.</p>
+    <div class="search-card">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="s-ic ic">🔍</span>
+          <input id="searchInput" type="text" placeholder="Cari nama lapangan, lokasi, atau tipe..." autocomplete="off">
+          <button class="search-clear hidden" id="searchClear" title="Hapus pencarian">✕</button>
+        </div>
+        <button class="btn btn-green" id="searchBtn"><span class="ic">🔍</span> Cari</button>
+      </div>
+      <div class="filter-row">
+        <div class="chips" id="surfaceChips"></div>
+        <div class="sort-box">
+          <label for="sortSelect">Urutkan</label>
+          <select id="sortSelect">
+            <option value="rekomendasi">Rekomendasi</option>
+            <option value="termurah">Harga Terendah</option>
+            <option value="termahal">Harga Tertinggi</option>
+            <option value="rating">Rating Tertinggi</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="count-row"><span id="resultCount"></span><span id="queryChip"></span></div>
+    <div class="venue-grid" id="venueGrid"></div>
+    <div class="empty-box hidden" id="emptyResult">
+      <div class="big ic">🔎</div>
+      <h3>Lapangan tidak ditemukan</h3>
+      <p>Coba ubah kata kunci atau filter tipe lapangan yang kamu gunakan.</p>
+      <div style="height:18px"></div>
+      <button class="btn btn-outline" data-action="reset-filter">Atur Ulang Filter</button>
+    </div>
+  </section>
+
+  <!-- Cara booking -->
+  <section class="how-bg" id="sec-cara">
+    <div class="wrap section">
+      <div class="sec-center">
+        <h2 class="sec-title">Cara Booking Semudah Ini</h2>
+        <p class="sec-sub">Tiga langkah sederhana menuju lapangan. Tanpa perlu telepon atau datang langsung untuk reservasi.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-top"><span class="how-ic ic">🔍</span><span class="how-num">1</span></div>
+          <h3>Cari Lapangan</h3>
+          <p>Gunakan kolom pencarian untuk menemukan lapangan berdasarkan nama, lokasi, atau tipe permukaan favoritmu.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-top"><span class="how-ic ic">📅</span><span class="how-num">2</span></div>
+          <h3>Pilih Jadwal</h3>
+          <p>Tentukan tanggal dan jam bermain yang kosong, lalu konfirmasi booking dalam hitungan detik.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-top"><span class="how-ic ic">⚽</span><span class="how-num">3</span></div>
+          <h3>Datang &amp; Main</h3>
+          <p>Tunjukkan bukti booking saat tiba di lokasi, pemanasan, dan nikmati pertandingan bersama timmu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo -->
+  <section class="wrap section" id="sec-promo">
+    <div class="promo">
+      <div>
+        <span class="promo-badge">PROMO TERBATAS</span>
+        <h2>Diskon hingga 30%<br>untuk booking hari kerja</h2>
+        <p>Pakai kode promo di bawah ini saat checkout. Berlaku untuk lapangan bertanda diskon setiap Senin–Jumat sebelum pukul 17.00.</p>
+      </div>
+      <div class="promo-code">
+        <small>Kode Promo</small>
+        <div class="code">FUTSAL30</div>
+        <button class="btn" style="background:#fff;color:var(--dark)" data-action="copy-promo"><span class="ic">⧉</span> Salin Kode</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang -->
+  <section style="background:#fff" id="sec-tentang">
+    <div class="wrap section">
+      <div class="about-grid">
+        <div>
+          <h2 class="sec-title">Tentang Bookking Futsal</h2>
+          <p class="sec-sub" style="max-width:none">Bookking Futsal adalah platform booking lapangan futsal berbasis web yang menghubungkan pemain dengan ratusan lapangan mitra di seluruh Indonesia. Kami percaya mencari lapangan untuk mabar seharusnya semudah menekan satu tombol.</p>
+          <ul class="about-points">
+            <li><span class="ic">✅</span>Harga transparan, tanpa biaya tersembunyi</li>
+            <li><span class="ic">✅</span>Jadwal real-time — tidak ada lagi double booking</li>
+            <li><span class="ic">✅</span>Bayar di tempat atau via transfer / e-wallet</li>
+            <li><span class="ic">✅</span>Dukungan admin setiap hari pukul 08.00–22.00</li>
+          </ul>
+        </div>
+        <div class="about-img">
+          <span class="v-fallback ic">⚽</span>
+          <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=80" alt="Tentang Bookking Futsal" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><span class="foot-logo ic">⚽</span>Bookking Futsal</div>
+          <p style="margin-top:14px;line-height:1.6">Booking lapangan futsal secara online, cepat, dan tanpa ribet — kapan pun timmu siap bermain.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <a class="foot-link" data-action="go-section" data-to="beranda">Beranda</a>
+          <a class="foot-link" data-action="go-section" data-to="lapangan">Lapangan</a>
+          <a class="foot-link" data-action="go-section" data-to="cara">Cara Booking</a>
+          <a class="foot-link" data-action="go-section" data-to="promo">Promo</a>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <div class="foot-info"><span class="ic">✉️</span>halo@bookkingfutsal.id</div>
+          <div class="foot-info"><span class="ic">📞</span>0812-3456-7890</div>
+          <div class="foot-info"><span class="ic">📍</span>Jl. Senayan No. 10, Jakarta Selatan</div>
+          <div style="height:16px"></div>
+          <button class="btn btn-orange btn-sm" data-action="go-section" data-to="lapangan">Booking Sekarang</button>
+        </div>
+      </div>
+      <div class="foot-bottom">© 2026 Bookking Futsal. Seluruh hak cipta dilindungi. <span style="opacity:.75">· Versi HTML statis (GitHub Pages) — data demo tersimpan di browser kamu.</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- ==================== VIEW: PEMBAYARAN ====================== -->
+<!-- ============================================================ -->
+<div id="view-payment" class="hidden">
+  <div class="topbar"><div class="wrap topbar-in">
+    <button class="icon-btn" data-action="back-home" title="Kembali">←</button>
+    <h1>Pembayaran</h1>
+  </div></div>
+  <div class="page-narrow" id="paymentContent"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ==================== VIEW: TRANSAKSI ======================= -->
+<!-- ============================================================ -->
+<div id="view-transactions" class="hidden">
+  <div class="topbar"><div class="wrap topbar-in">
+    <h1 id="txnTitle">Riwayat Transaksi</h1>
+    <div class="right">
+      <button class="icon-btn" title="Muat ulang" data-action="reload-transactions">↻</button>
+      <button class="icon-btn" title="Keluar" data-action="logout">🚪</button>
+    </div>
+  </div></div>
+  <div class="page-narrow" id="transactionsContent"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ====================== VIEW: LOGIN ========================= -->
+<!-- ============================================================ -->
+<div id="view-login" class="hidden">
+  <div class="topbar"><div class="wrap topbar-in">
+    <button class="icon-btn" data-action="back-home" title="Kembali">←</button>
+    <h1>Masuk ke Bookking Futsal</h1>
+  </div></div>
+  <div class="page-login">
+    <div class="login-card">
+      <div class="login-logo ic">⚽</div>
+      <h2 id="loginHeading">Selamat Datang</h2>
+      <p class="sub" id="loginSub">Masuk untuk booking, membayar, dan melihat riwayat transaksimu.</p>
+      <div class="seg" style="display:flex;width:100%;margin-top:8px">
+        <button id="segMasuk" class="sel" style="flex:1;justify-content:center" data-action="login-mode" data-mode="masuk">➡️ Masuk</button>
+        <button id="segDaftar" style="flex:1;justify-content:center" data-action="login-mode" data-mode="daftar">➕ Daftar</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="field hidden" id="wrapName">
+          <label for="fName">Nama lengkap</label>
+          <input id="fName" type="text" placeholder="Nama lengkap" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" type="email" placeholder="Email" autocomplete="email">
+        </div>
+        <div class="field hidden" id="wrapPhone">
+          <label for="fPhone">Nomor HP (opsional)</label>
+          <input id="fPhone" type="tel" placeholder="Nomor HP (opsional)" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="fPass">Kata sandi</label>
+          <div class="pwd-wrap">
+            <input id="fPass" type="password" placeholder="Kata sandi" autocomplete="current-password">
+            <button type="button" class="pwd-toggle" id="pwdToggle" title="Tampilkan sandi">👁️</button>
+          </div>
+        </div>
+        <div class="err-box hidden" id="loginError"><span class="ic">⛔</span><span id="loginErrorText"></span></div>
+        <button type="submit" class="btn btn-green" id="loginSubmit" style="width:100%;margin-top:20px;padding:16px">Masuk</button>
+      </form>
+      <div style="border-top:1px solid var(--border);margin-top:24px;padding-top:16px">
+        <p class="demo-label">Login demo tanpa SQL (langsung masuk, tanpa server/database):</p>
+        <div class="demo-btns">
+          <button class="btn btn-tonal btn-sm" data-action="demo-login" data-admin="0">👤 Demo Customer</button>
+          <button class="btn btn-tonal btn-sm" data-action="demo-login" data-admin="1">🛡️ Demo Admin</button>
+        </div>
+        <p class="fineprint">Mode demo menyimpan booking/transaksi di browser ini saja (localStorage), tanpa MySQL.<br>
+        Customer hanya melihat transaksinya sendiri. Admin dapat melihat dan mengonfirmasi semua pembayaran.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- Modal booking -->
+<div class="modal-back hidden" id="bookingModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="bmTitle">Booking</h3>
+    <p class="muted small" id="bmLoc"></p>
+    <div class="field">
+      <label for="bmDate">Tanggal bermain</label>
+      <input type="date" id="bmDate">
+    </div>
+    <div class="field">
+      <label>Pilih jam mulai</label>
+      <div class="slot-chips" id="bmSlots"></div>
+    </div>
+    <div class="field">
+      <label>Durasi bermain</label>
+      <div class="slot-chips" id="bmDurations"></div>
+    </div>
+    <div class="estimate">
+      <div class="row"><span>Harga per jam</span><b id="bmHourly"></b></div>
+      <div class="row"><span id="bmEstimateLabel">Estimasi total</span><b id="bmEstimate"></b></div>
+    </div>
+    <p class="err-box hidden" id="bmError" style="margin-top:12px"><span class="ic">⛔</span><span></span></p>
+    <div class="actions">
+      <button class="btn btn-text" data-action="close-booking">Batal</button>
+      <button class="btn btn-orange" id="bmConfirm">Konfirmasi Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal konfirmasi generik (batalkan booking) -->
+<div class="modal-back hidden" id="confirmModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="cfTitle">Konfirmasi</h3>
+    <p class="muted" id="cfText" style="line-height:1.55"></p>
+    <div class="actions">
+      <button class="btn btn-text" data-action="close-confirm">Tidak</button>
+      <button class="btn" id="cfYes" style="background:var(--red);color:#fff">Ya, Batalkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tolak bukti (admin) -->
+<div class="modal-back hidden" id="rejectModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3>Tolak Pembayaran?</h3>
+    <div class="field">
+      <label for="rjNote">Catatan untuk pelanggan</label>
+      <textarea id="rjNote" rows="3">Bukti pembayaran tidak terbaca/tidak sesuai nominal. Silakan unggah ulang.</textarea>
+    </div>
+    <div class="actions">
+      <button class="btn btn-text" data-action="close-reject">Batal</button>
+      <button class="btn" id="rjYes" style="background:var(--red);color:#fff">Tolak Bukti</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   Bookking Futsal — versi HTML statis (GitHub Pages)
+   Satu file, tanpa server/database. Data demo (booking/transaksi)
+   disimpan di localStorage browser, meniru mode demo Flutter.
+   ================================================================ */
+
+/* ---------- Data (salinan mock_data.dart) ---------- */
+const SURFACES = ["Semua","Rumput Sintetis","Vinyl","Parquet","Semen"];
+const SERVICE_FEE = 5000;
+const BANK_PREFIXES = {BRI:"8899",BCA:"8808",Mandiri:"8902",BNI:"8812"};
+const TIME_SLOTS = ["08.00","09.00","10.00","11.00","13.00","15.00","17.00","19.00","20.00","21.00"];
+
+const SLIDES = [
+  {badge:"Promo Minggu Ini", title:"Booking Lapangan Futsal\nSemakin Mudah & Cepat",
+   subtitle:"Pilih lapangan favorit di kotamu, tentukan jadwalnya, lalu datang dan main. Tanpa antre, tanpa ribet.",
+   imageUrl:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1800&q=80"},
+  {badge:"120+ Lapangan Mitra", title:"Lapangan Berkualitas\ndi 25 Kota Indonesia",
+   subtitle:"Rumput sintetis, vinyl, hingga parquet premium — semua terawat dan siap dipakai untuk mabar bersama timmu.",
+   imageUrl:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=80"},
+  {badge:"Diskon s.d. 30%", title:"Mabar Hemat di\nhari Kerja",
+   subtitle:"Gunakan kode promo FUTSAL30 untuk potongan harga di lapangan pilihan. Main lebih sering, bayar lebih hemat.",
+   imageUrl:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=80"},
+];
+
+const VENUES = [
+  {id:1,name:"Arena Futsal Senayan",location:"Senayan, Jakarta Selatan",surface:"Rumput Sintetis",pricePerHour:150000,rating:4.9,reviews:842,imageUrl:"https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=1200&q=80",facilities:["AC","Sewa Sepatu","Parkir Luas","Kantin","Tribun"],isPromo:true,discountPercent:20},
+  {id:2,name:"GOR Futsal Bintaro",location:"Bintaro, Tangerang Selatan",surface:"Vinyl",pricePerHour:125000,rating:4.8,reviews:623,imageUrl:"https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=1200&q=80",facilities:["AC","Shower","WiFi","Musholla"],isPromo:true,discountPercent:15},
+  {id:3,name:"Kings Futsal Bandung",location:"Dago, Bandung",surface:"Rumput Sintetis",pricePerHour:110000,rating:4.7,reviews:517,imageUrl:"https://images.unsplash.com/photo-1517466787929-bc90951dcef4?auto=format&fit=crop&w=1200&q=80",facilities:["Parkir Luas","Kantin","Sewa Sepatu"]},
+  {id:4,name:"Prima Sport Arena Surabaya",location:"Gubeng, Surabaya",surface:"Parquet",pricePerHour:135000,rating:4.8,reviews:409,imageUrl:"https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",facilities:["AC","Tribun","Shower","Cafe"],isPromo:true,discountPercent:30},
+  {id:5,name:"Mega Futsal Depok",location:"Margonda, Depok",surface:"Vinyl",pricePerHour:95000,rating:4.6,reviews:388,imageUrl:"https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1200&q=80",facilities:["WiFi","Parkir Luas","Kantin"]},
+  {id:6,name:"Champion Futsal Semarang",location:"Tembalang, Semarang",surface:"Rumput Sintetis",pricePerHour:100000,rating:4.7,reviews:356,imageUrl:"https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=80",facilities:["Sewa Sepatu","Shower","Musholla"]},
+  {id:7,name:"Star Futsal Yogyakarta",location:"Sleman, Yogyakarta",surface:"Semen",pricePerHour:75000,rating:4.5,reviews:291,imageUrl:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",facilities:["Parkir Luas","Kantin"],isPromo:true,discountPercent:25},
+  {id:8,name:"Platinum Futsal Medan",location:"Setia Budi, Medan",surface:"Parquet",pricePerHour:120000,rating:4.8,reviews:464,imageUrl:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=80",facilities:["AC","Shower","WiFi","Cafe","Tribun"]},
+  {id:9,name:"Red White Futsal Makassar",location:"Panakkukang, Makassar",surface:"Rumput Sintetis",pricePerHour:90000,rating:4.6,reviews:274,imageUrl:"https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=1200&q=80",facilities:["AC","Sewa Sepatu","Parkir Luas"]},
+];
+VENUES.forEach(v=>{ v.openHour="08.00"; v.closeHour="23.00"; v.isPromo=!!v.isPromo; v.discountPercent=v.discountPercent||0; });
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtRp(n){
+  const d = String(Math.trunc(n)); let out="Rp";
+  for(let i=0;i<d.length;i++){ if(i>0 && (d.length-i)%3===0) out+="."; out+=d[i]; }
+  return out;
+}
+const MONTHS_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function fmtTgl(iso){
+  const p=String(iso||"").split("-");
+  if(p.length!==3) return iso||"-";
+  const day=parseInt(p[2],10), mon=parseInt(p[1],10);
+  if(isNaN(day)||isNaN(mon)||mon<1||mon>12) return iso;
+  return day+" "+MONTHS_ID[mon-1]+" "+p[0];
+}
+function isoLocal(d){
+  const p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function nowText(){ const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return isoLocal(d)+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds()); }
+function discounted(v){ return v.isPromo ? v.pricePerHour - Math.floor(v.pricePerHour*v.discountPercent/100) : v.pricePerHour; }
+function venueById(id){ return VENUES.find(v=>v.id===id); }
+function pad4(n){ return String(n).padStart(4,"0"); }
+function ticketCode(bookingId, txnId){ return "KARCIS-"+pad4(bookingId)+"-"+pad4(txnId); }
+function bookingTicketCode(b){ return b.transactionId==null?null:ticketCode(b.id,b.transactionId); }
+function isPaidBooking(b){ return b.transactionStatus==="paid"; }
+function isPaidTxn(t){ return t.status==="paid"; }
+function endTime(start,dur){
+  const m=String(start).split(/[:.]/); if(m.length!==2) return null;
+  const h=parseInt(m[0],10), mi=parseInt(m[1],10);
+  if(isNaN(h)||isNaN(mi)) return null;
+  const e=(h*60+mi+dur*60)%(24*60);
+  return String(Math.floor(e/60)).padStart(2,"0")+"."+String(e%60).padStart(2,"0");
+}
+const METHOD_LABEL = {transfer_bank:"Transfer Bank", qris:"QRIS", bayar_di_tempat:"Bayar di Tempat"};
+const METHOD_ICON  = {transfer_bank:"🏦", qris:"▦", bayar_di_tempat:"🏪"};
+function txnStatusLabel(t){
+  switch(t.status){
+    case "pending": return t.method==="bayar_di_tempat" ? "Belum Dibayar di Tempat" : "Menunggu Pembayaran";
+    case "waiting_confirmation": return "Menunggu Konfirmasi Admin";
+    case "paid": return "Lunas";
+    case "rejected": return "Bukti Ditolak";
+    case "cancelled": return "Dibatalkan";
+    default: return t.status;
+  }
+}
+function txnStatusDesc(t){
+  switch(t.status){
+    case "pending": return "Silakan selesaikan pembayaran sebelum batas waktu yang ditentukan.";
+    case "waiting_confirmation": return "Bukti pembayaran sudah diterima dan sedang diperiksa oleh admin.";
+    case "paid": return "Pembayaran lunas. Booking kamu sudah terkonfirmasi, sampai jumpa di lapangan!";
+    case "rejected": return "Bukti pembayaran ditolak. Silakan unggah ulang bukti yang benar.";
+    case "cancelled": return "Transaksi ini sudah dibatalkan.";
+    default: return "";
+  }
+}
+const BOOKING_LABEL = {pending:"Menunggu Pembayaran",confirmed:"Terkonfirmasi",cancelled:"Dibatalkan",completed:"Selesai"};
+function initialsOf(name){
+  const parts=String(name||"?").trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return "?";
+  return parts.slice(0,2).map(w=>w[0].toUpperCase()).join("");
+}
+function statusChip(label, cls){ return `<span class="status-chip st-${cls}"><i></i>${esc(label)}</span>`; }
+function txnChip(t){ return statusChip(txnStatusLabel(t), t.status==="waiting_confirmation"?"waiting":t.status); }
+function bookingChip(b){ return statusChip(BOOKING_LABEL[b.status]||b.status, b.status); }
+function canAdminConfirm(t){
+  return t.status==="waiting_confirmation" || (t.status==="pending" && t.method==="bayar_di_tempat");
+}
+function needsUpload(t){
+  return t.method!=="bayar_di_tempat" && (t.status==="pending"||t.status==="rejected");
+}
+let toastTimer=null;
+function toast(msg){
+  const el=$("#toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
+}
+
+/* QR palsu deterministik di canvas (tampak seperti QR Flutter; tanpa CDN).
+   Isi sama seperti Flutter: kode pembayaran / data karcis. */
+function drawQr(canvas, text){
+  const size=canvas.width||260, modules=29, cell=size/modules;
+  let h=2166136261;
+  for(const ch of String(text)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; }
+  let seed=h>>>0;
+  const rnd=()=>{ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; };
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,size,size); ctx.fillStyle="#111";
+  const finder=(x,y)=>{
+    ctx.fillStyle="#111"; ctx.fillRect(x*cell,y*cell,7*cell,7*cell);
+    ctx.fillStyle="#fff"; ctx.fillRect((x+1)*cell,(y+1)*cell,5*cell,5*cell);
+    ctx.fillStyle="#111"; ctx.fillRect((x+2)*cell,(y+2)*cell,3*cell,3*cell);
+  };
+  const inFinder=(x,y)=>(x<8&&y<8)||(x>modules-9&&y<8)||(x<8&&y>modules-9);
+  for(let y=0;y<modules;y++) for(let x=0;x<modules;x++){
+    if(inFinder(x,y)) continue;
+    if(rnd()<0.42) ctx.fillRect(x*cell,y*cell,cell,cell);
+  }
+  finder(0,0); finder(modules-7,0); finder(0,modules-7);
+}
+
+/* ---------- State (localStorage, meniru DemoStore) ---------- */
+const LS_KEY="bf_html_v1";
+let DB=null;
+function seedDB(){
+  const in2=isoLocal(new Date(Date.now()+2*864e5));
+  const in3=isoLocal(new Date(Date.now()+3*864e5));
+  const v1=venueById(1), v5=venueById(5);
+  const sub1=discounted(v1)*2, tot1=sub1+SERVICE_FEE;
+  const sub2=discounted(v5)*1, tot2=sub2+SERVICE_FEE;
+  return {
+    user:null,
+    bookings:[
+      {id:1,userId:2,venueId:1,venueName:v1.name,venueLocation:v1.location,venueSurface:v1.surface,
+       venuePricePerHour:v1.pricePerHour,discountedHourly:discounted(v1),date:in2,startTime:"19.00",
+       durationHours:2,status:"confirmed",notes:null,subtotal:sub1,serviceFee:SERVICE_FEE,totalPrice:tot1,
+       customerName:"Budi Santoso",customerEmail:"customer@bookkingfutsal.id",
+       transactionId:1,transactionMethod:"transfer_bank",transactionStatus:"paid",paymentCode:"889900001000001"},
+      {id:2,userId:2,venueId:5,venueName:v5.name,venueLocation:v5.location,venueSurface:v5.surface,
+       venuePricePerHour:v5.pricePerHour,discountedHourly:discounted(v5),date:in3,startTime:"20.00",
+       durationHours:1,status:"pending",notes:null,subtotal:sub2,serviceFee:SERVICE_FEE,totalPrice:tot2,
+       customerName:"Budi Santoso",customerEmail:"customer@bookkingfutsal.id",
+       transactionId:2,transactionMethod:"qris",transactionStatus:"pending",paymentCode:"QRIS.BF.2.2.DEMO01"},
+    ],
+    transactions:[
+      {id:1,bookingId:1,userId:2,method:"transfer_bank",bankName:"BRI",paymentCode:"889900001000001",
+       subtotal:sub1,serviceFee:SERVICE_FEE,totalAmount:tot1,status:"paid",proofName:"bukti-transfer.png",
+       proofUploadedAt:nowText(),adminNote:null,paidAt:nowText(),confirmedAt:nowText(),
+       venueId:1,venueName:v1.name,venueLocation:v1.location,venueSurface:v1.surface,
+       venuePricePerHour:v1.pricePerHour,discountedHourly:discounted(v1),date:in2,startTime:"19.00",
+       durationHours:2,bookingStatus:"confirmed",customerName:"Budi Santoso",customerEmail:"customer@bookkingfutsal.id"},
+      {id:2,bookingId:2,userId:2,method:"qris",bankName:null,paymentCode:"QRIS.BF.2.2.DEMO01",
+       subtotal:sub2,serviceFee:SERVICE_FEE,totalAmount:tot2,status:"pending",proofName:null,
+       proofUploadedAt:null,adminNote:null,paidAt:null,confirmedAt:null,
+       venueId:5,venueName:v5.name,venueLocation:v5.location,venueSurface:v5.surface,
+       venuePricePerHour:v5.pricePerHour,discountedHourly:discounted(v5),date:in3,startTime:"20.00",
+       durationHours:1,bookingStatus:"pending",customerName:"Budi Santoso",customerEmail:"customer@bookkingfutsal.id"},
+    ],
+  };
+}
+function loadDB(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){ const p=JSON.parse(raw); if(p&&Array.isArray(p.bookings)&&Array.isArray(p.transactions)) { DB=p; return; } }
+  }catch(e){}
+  DB=seedDB(); saveDB();
+}
+function saveDB(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
+function nextId(list){ return list.length? Math.max(...list.map(x=>x.id))+1 : 1; }
+function scopedOwner(ownerId){ const u=DB.user; return !!u && (u.role==="admin" || ownerId===u.id); }
+function myBookings(){ if(!DB.user) return []; return DB.bookings.filter(b=>scopedOwner(b.userId)); }
+function myTransactions(status){
+  if(!DB.user) return [];
+  return DB.transactions.filter(t=>scopedOwner(t.userId) && (!status || t.status===status));
+}
+function txnByBooking(bid){ return DB.transactions.find(t=>t.bookingId===bid)||null; }
+function syncBookingFromTxn(t){
+  const b=DB.bookings.find(x=>x.id===t.bookingId); if(!b) return;
+  b.status=t.bookingStatus; b.transactionId=t.id; b.transactionMethod=t.method;
+  b.transactionStatus=t.status; b.paymentCode=t.paymentCode;
+}
+
+/* ---------- View / navigasi ---------- */
+let currentView="home";
+let pendingVenueId=null;      // booking yang menunggu login
+let currentBookingId=null;    // konteks halaman pembayaran
+let currentTxnId=null;
+let loginMode="masuk";
+let showTransactionsTab=true;
+let txnFilter=null;
+const proofPreviewUrls={};    // objectURL pratinjau bukti (sesi ini saja)
+
+function showView(name){
+  currentView=name;
+  ["home","payment","transactions","login"].forEach(v=>{
+    $("#view-"+v).classList.toggle("hidden", v!==name);
+  });
+  // Navbar utama SELALU tampil di semua halaman (beranda/pembayaran/transaksi/login)
+  $("#mainNavbar").classList.remove("hidden");
+  document.body.classList.toggle("has-bottomnav", name==="home");
+  window.scrollTo({top:0});
+  if(name==="home") updateActiveNav();
+}
+function scrollToSection(id){
+  if(currentView!=="home") showView("home");
+  requestAnimationFrame(()=>{
+    const el=document.getElementById("sec-"+id) ||
+             (id==="beranda" ? null : null);
+    if(id==="beranda"){ window.scrollTo({top:0,behavior:"smooth"}); }
+    else if(el){ el.scrollIntoView({behavior:"smooth"}); }
+    setActiveNav(id);
+  });
+}
+function setActiveNav(id){
+  const map={beranda:0,lapangan:1,cara:2,promo:3,tentang:4};
+  $$("#topMenu .nav-item").forEach((el,i)=>el.classList.toggle("active", i===map[id]));
+  $$("#bottomNav .bn-item").forEach((el,i)=>el.classList.toggle("active", i===map[id]));
+}
+function updateActiveNav(){
+  const ids=["beranda","lapangan","cara","promo","tentang"];
+  let active="beranda";
+  for(const id of ids){
+    const el = id==="beranda" ? null : document.getElementById("sec-"+id);
+    if(el && el.getBoundingClientRect().top<=140) active=id;
+  }
+  setActiveNav(active);
+}
+
+/* ---------- Auth UI ---------- */
+function renderAuth(){
+  const u=DB.user;
+  const d=$("#authDesktop"), m=$("#authMobile");
+  if(!u){
+    d.innerHTML=`<button class="btn btn-text" data-action="open-login">Masuk</button>`;
+    m.innerHTML=`<button class="search-clear" style="position:static;transform:none;width:auto" data-action="go-section" data-to="lapangan" title="Cari lapangan">🔍</button>
+                 <button class="btn btn-text" data-action="open-login">Masuk</button>`;
+    return;
+  }
+  const avClass = u.role==="admin" ? "avatar admin" : "avatar";
+  d.innerHTML=`
+    <button class="icon-btn" title="${u.role==="admin"?"Kelola Transaksi":"Transaksi Saya"}" data-action="open-transactions">🧾</button>
+    <span class="${avClass}" title="${esc(u.name)} • ${esc(u.email)} • ${u.role==="admin"?"Admin":"Customer"}" data-action="open-transactions">${esc(initialsOf(u.name))}</span>
+    <button class="icon-btn" title="Keluar" data-action="logout">🚪</button>`;
+  m.innerHTML=`
+    <button class="icon-btn" title="Cari lapangan" data-action="go-section" data-to="lapangan">🔍</button>
+    <button class="icon-btn" title="${u.role==="admin"?"Kelola Transaksi":"Transaksi Saya"}" data-action="open-transactions">🧾</button>
+    <span class="${avClass}" title="${esc(u.name)} • ${esc(u.email)} • ${u.role==="admin"?"Admin":"Customer"}" data-action="open-transactions">${esc(initialsOf(u.name))}</span>`;
+}
+function afterLogin(){
+  renderAuth();
+  if(pendingVenueId!=null){
+    const vid=pendingVenueId; pendingVenueId=null;
+    showView("home");
+    openBookingModal(venueById(vid));
+  } else {
+    showView("home");
+  }
+}
+function doLogout(){
+  DB.user=null; saveDB(); renderAuth();
+  toast("Berhasil keluar.");
+  showView("home");
+}
+function demoLogin(admin){
+  DB.user = admin
+    ? {id:1,name:"Admin Bookking",email:"admin@bookkingfutsal.id",role:"admin"}
+    : {id:2,name:"Budi Santoso",email:"customer@bookkingfutsal.id",role:"customer"};
+  saveDB(); hideLoginError();
+  toast(admin?"Masuk sebagai Admin (demo).":"Masuk sebagai Budi Santoso (demo).");
+  afterLogin();
+}
+function hideLoginError(){ $("#loginError").classList.add("hidden"); }
+function showLoginError(msg){ $("#loginErrorText").textContent=msg; $("#loginError").classList.remove("hidden"); }
+function setLoginMode(mode){
+  loginMode=mode;
+  const reg = mode==="daftar";
+  $("#segMasuk").classList.toggle("sel", !reg);
+  $("#segDaftar").classList.toggle("sel", reg);
+  $("#wrapName").classList.toggle("hidden", !reg);
+  $("#wrapPhone").classList.toggle("hidden", !reg);
+  $("#loginHeading").textContent = reg?"Buat Akun Baru":"Selamat Datang";
+  $("#loginSub").textContent = reg
+    ? "Daftar untuk mulai booking dan membayar secara online."
+    : "Masuk untuk booking, membayar, dan melihat riwayat transaksimu.";
+  $("#loginSubmit").textContent = reg?"Daftar & Masuk":"Masuk";
+  hideLoginError();
+}
+
+/* ---------- Carousel ---------- */
+let carIndex=0, carTimer=null, carHover=false;
+function buildCarousel(){
+  const track=$("#carTrack");
+  track.innerHTML=SLIDES.map(s=>`
+    <div class="car-slide">
+      <div class="car-fallback ic">⚽</div>
+      <img src="${esc(s.imageUrl)}" alt="${esc(s.title.replace(/\n/g," "))}" onerror="this.remove()">
+      <div class="car-grad"></div>
+      <div class="car-content"><div class="car-inner">
+        <span class="car-badge">${esc(s.badge)}</span>
+        <div class="car-title">${esc(s.title).replace(/\n/g,"<br>")}</div>
+        <div class="car-sub">${esc(s.subtitle)}</div>
+        <div class="car-actions">
+          <button class="btn btn-orange" data-action="go-section" data-to="lapangan">Lihat Lapangan</button>
+          <button class="btn btn-car-outline" data-action="go-section" data-to="cara">Cara Booking</button>
+        </div>
+      </div></div>
+    </div>`).join("");
+  $("#carDots").innerHTML=SLIDES.map((_,i)=>`<button class="car-dot${i===0?" active":""}" data-action="car-go" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join("");
+  const car=$("#heroCarousel");
+  car.addEventListener("mouseenter",()=>carHover=true);
+  car.addEventListener("mouseleave",()=>carHover=false);
+  let touchX=null;
+  car.addEventListener("touchstart",e=>{touchX=e.touches[0].clientX;},{passive:true});
+  car.addEventListener("touchend",e=>{
+    if(touchX==null) return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>40) goSlide(carIndex+(dx<0?1:-1));
+    touchX=null;
+  },{passive:true});
+  carTimer=setInterval(()=>{ if(!carHover && currentView==="home") goSlide(carIndex+1); },4000);
+}
+function goSlide(i){
+  carIndex=((i%SLIDES.length)+SLIDES.length)%SLIDES.length;
+  $("#carTrack").style.transform=`translateX(-${carIndex*100}%)`;
+  $$("#carDots .car-dot").forEach((d,j)=>d.classList.toggle("active", j===carIndex));
+}
+
+/* ---------- Pencarian & kartu lapangan ---------- */
+let query="", surface="Semua", sortBy="rekomendasi";
+const favorites=new Set();
+function matchesQuery(v,q){
+  q=q.trim().toLowerCase(); if(!q) return true;
+  const hay=[v.name,v.location,v.surface,...v.facilities].join(" ").toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w));
+}
+function filteredVenues(){
+  let r=VENUES.filter(v=>(surface==="Semua"||v.surface===surface)&&matchesQuery(v,query));
+  if(sortBy==="termurah") r.sort((a,b)=>discounted(a)-discounted(b));
+  else if(sortBy==="termahal") r.sort((a,b)=>discounted(b)-discounted(a));
+  else if(sortBy==="rating") r.sort((a,b)=>b.rating-a.rating);
+  else r.sort((a,b)=>b.rating-a.rating); // rekomendasi (seperti Flutter)
+  return r;
+}
+function renderVenues(){
+  const list=filteredVenues();
+  $("#resultCount").textContent=`Menampilkan ${list.length} dari ${VENUES.length} lapangan`;
+  $("#queryChip").innerHTML = query.trim()
+    ? `<span class="q-chip">“${esc(query.trim())}”<button data-action="reset-filter" title="Hapus">✕</button></span>` : "";
+  $("#searchClear").classList.toggle("hidden", !query);
+  $("#emptyResult").classList.toggle("hidden", list.length>0);
+  $("#venueGrid").innerHTML=list.map(v=>{
+    const disc=discounted(v), fav=favorites.has(v.id);
+    const facs=v.facilities.slice(0,3).map(f=>`<span class="fac">${esc(f)}</span>`).join("")
+      + (v.facilities.length>3?`<span class="fac">+${v.facilities.length-3}</span>`:"");
+    return `<article class="venue-card">
+      <div class="v-img">
+        <span class="v-fallback ic">⚽</span>
+        <img src="${esc(v.imageUrl)}" alt="${esc(v.name)}" loading="lazy" onerror="this.remove()">
+        <span class="v-badge">${esc(v.surface)}</span>
+        ${v.isPromo?`<span class="v-disc">Diskon ${v.discountPercent}%</span>`:""}
+        <button class="v-fav${fav?" on":""}" data-action="fav" data-venue="${v.id}" title="${fav?"Hapus dari favorit":"Tambah ke favorit"}">${fav?"♥":"♡"}</button>
+      </div>
+      <div class="v-body">
+        <div class="v-name">${esc(v.name)}</div>
+        <div class="v-loc"><span class="ic">📍</span>${esc(v.location)}</div>
+        <div class="v-meta">
+          <span><span class="star">★</span> <b>${v.rating.toFixed(1)}</b> <span class="rev">(${v.reviews} ulasan)</span></span>
+          <span class="clock">🕐 ${v.openHour}–${v.closeHour}</span>
+        </div>
+        <div class="v-fac">${facs}</div>
+        <div class="v-foot">
+          <div>
+            <div class="from">Mulai dari</div>
+            <div class="v-price">
+              ${v.isPromo?`<span class="v-old">${fmtRp(v.pricePerHour)}</span>`:""}
+              <span class="v-new">${fmtRp(disc)}</span><span class="v-per">/jam</span>
+            </div>
+          </div>
+          <button class="btn btn-green btn-sm v-book" data-action="booking" data-venue="${v.id}">Booking</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+function resetFilters(){
+  query=""; surface="Semua"; sortBy="rekomendasi";
+  $("#searchInput").value=""; $("#sortSelect").value="rekomendasi";
+  renderSurfaceChips(); renderVenues();
+}
+function renderSurfaceChips(){
+  $("#surfaceChips").innerHTML=SURFACES.map(s=>
+    `<button class="chip${s===surface?" sel":""}" data-action="surface" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+}
+
+/* ---------- Modal booking ---------- */
+let bmVenue=null, bmSlot="19.00", bmDuration=2;
+function openBookingModal(venue){
+  if(!venue) return;
+  bmVenue=venue; bmSlot="19.00"; bmDuration=2;
+  $("#bmTitle").textContent="Booking "+venue.name;
+  $("#bmLoc").innerHTML=`📍 ${esc(venue.location)} • ${esc(venue.surface)}`;
+  const today=new Date(), tomorrow=new Date(Date.now()+864e5), maxD=new Date(Date.now()+90*864e5);
+  const dateEl=$("#bmDate");
+  dateEl.min=isoLocal(today); dateEl.max=isoLocal(maxD); dateEl.value=isoLocal(tomorrow);
+  $("#bmError").classList.add("hidden");
+  renderBookingModalChips(); updateEstimate();
+  $("#bookingModal").classList.remove("hidden");
+}
+function renderBookingModalChips(){
+  $("#bmSlots").innerHTML=TIME_SLOTS.map(s=>
+    `<button class="slot${s===bmSlot?" sel":""}" data-action="bm-slot" data-s="${s}">${s}</button>`).join("");
+  $("#bmDurations").innerHTML=[1,2,3].map(h=>
+    `<button class="slot${h===bmDuration?" sel":""}" data-action="bm-dur" data-h="${h}">${h} jam</button>`).join("");
+}
+function updateEstimate(){
+  if(!bmVenue) return;
+  const hourly=discounted(bmVenue);
+  $("#bmHourly").textContent = bmVenue.isPromo
+    ? `${fmtRp(bmVenue.pricePerHour)} → ${fmtRp(hourly)}` : fmtRp(bmVenue.pricePerHour);
+  $("#bmEstimateLabel").textContent=`Estimasi total (${bmDuration} jam + biaya layanan)`;
+  $("#bmEstimate").textContent=fmtRp(hourly*bmDuration+SERVICE_FEE);
+}
+function closeBookingModal(){ $("#bookingModal").classList.add("hidden"); }
+function confirmBooking(){
+  const date=$("#bmDate").value;
+  const err=$("#bmError");
+  if(!date){ err.querySelector("span:last-child").textContent="Tanggal bermain wajib dipilih."; err.classList.remove("hidden"); return; }
+  const v=bmVenue, hourly=discounted(v), subtotal=hourly*bmDuration;
+  const booking={
+    id:nextId(DB.bookings), userId:DB.user.id, venueId:v.id,
+    venueName:v.name, venueLocation:v.location, venueSurface:v.surface,
+    venuePricePerHour:v.pricePerHour, discountedHourly:hourly,
+    date:date, startTime:bmSlot, durationHours:bmDuration,
+    status:"pending", notes:null, subtotal:subtotal, serviceFee:SERVICE_FEE,
+    totalPrice:subtotal+SERVICE_FEE,
+    customerName:DB.user.name, customerEmail:DB.user.email,
+    transactionId:null, transactionMethod:null, transactionStatus:null, paymentCode:null,
+  };
+  DB.bookings.unshift(booking); saveDB();
+  closeBookingModal();
+  toast("Booking berhasil dibuat. Silakan lanjutkan pembayaran.");
+  openPayment(booking.id, null);
+}
+function startBooking(venue){
+  if(!DB.user){ pendingVenueId=venue.id; showView("login"); toast("Masuk terlebih dahulu untuk booking."); return; }
+  openBookingModal(venue);
+}
+
+/* ---------- Transaksi: buat / bukti / konfirmasi ---------- */
+function createTransaction(booking, method, bank){
+  const existing=txnByBooking(booking.id);
+  if(existing) return existing;
+  const txnId=nextId(DB.transactions);
+  const bankName = method==="transfer_bank" ? (BANK_PREFIXES[bank]?bank:"BRI") : null;
+  let paymentCode=null;
+  if(method==="transfer_bank"){
+    paymentCode=BANK_PREFIXES[bankName]+String(booking.id).padStart(5,"0")+String(txnId).padStart(6,"0");
+  } else if(method==="qris"){
+    paymentCode="QRIS.BF."+booking.id+"."+txnId+"."+Math.floor(Math.random()*0xFFFFFF).toString(16).toUpperCase();
+  }
+  const txn={
+    id:txnId, bookingId:booking.id, userId:booking.userId,
+    method:method, bankName:bankName, paymentCode:paymentCode,
+    subtotal:booking.subtotal||((booking.discountedHourly||booking.venuePricePerHour)*booking.durationHours),
+    serviceFee:SERVICE_FEE,
+    totalAmount:booking.totalPrice||(((booking.discountedHourly||booking.venuePricePerHour)*booking.durationHours)+SERVICE_FEE),
+    status:"pending", proofName:null, proofUploadedAt:null, adminNote:null, paidAt:null, confirmedAt:null,
+    venueId:booking.venueId, venueName:booking.venueName, venueLocation:booking.venueLocation,
+    venueSurface:booking.venueSurface, venuePricePerHour:booking.venuePricePerHour,
+    discountedHourly:booking.discountedHourly, date:booking.date, startTime:booking.startTime,
+    durationHours:booking.durationHours, bookingStatus:booking.status,
+    customerName:booking.customerName, customerEmail:booking.customerEmail,
+  };
+  DB.transactions.unshift(txn); syncBookingFromTxn(txn); saveDB();
+  return txn;
+}
+
+/* ---------- Halaman pembayaran ---------- */
+function openPayment(bookingId, txnId){
+  currentBookingId=bookingId;
+  currentTxnId=txnId;
+  showView("payment");
+  renderPayment();
+}
+function currentTxn(){
+  if(currentTxnId!=null) return DB.transactions.find(t=>t.id===currentTxnId)||null;
+  return txnByBooking(currentBookingId);
+}
+let payMethod="transfer_bank", payBank="BRI", pickedProof=null; // {name,size,url}
+
+function ticketHtml(t){
+  const end=endTime(t.startTime,t.durationHours);
+  const jam=(end? t.startTime+" – "+end : t.startTime)+" • "+t.durationHours+" jam";
+  const paidAt=t.paidAt||t.confirmedAt;
+  const rows=[
+    ["Lokasi", `${t.venueLocation||"-"} • ${t.venueSurface||"-"}`, false],
+    ["Tanggal", fmtTgl(t.date), false],
+    ["Jam Main", jam, false],
+  ];
+  if(t.customerName) rows.push(["Pelanggan", t.customerName, false]);
+  rows.push(["Pembayaran", METHOD_LABEL[t.method]+(t.bankName?" • "+t.bankName:""), false]);
+  rows.push(["Total Dibayar", fmtRp(t.totalAmount), true]);
+  rows.push(["Kode Transaksi", "#TRX-"+t.id, false]);
+  if(paidAt) rows.push(["Dibayar Pada", paidAt, false]);
+  return `<div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-ic ic">🎟️</span>
+      <div><h3>KARCIS BOOKING</h3><p>E-tiket — tunjukkan saat tiba di lokasi</p></div>
+      <span class="badge-lunas">✓ LUNAS</span>
+    </div>
+    <div class="dashed"></div>
+    <div class="ticket-body">
+      <div class="ticket-details">
+        <h3>${esc(t.venueName)}</h3>
+        ${rows.map(r=>`<div class="t-row"><span class="lb">${r[0]}</span><span class="vl${r[2]?" bold":""}">${esc(r[1])}</span></div>`).join("")}
+      </div>
+      <div class="ticket-stub">
+        <canvas class="qr-canvas" width="260" height="260" style="width:130px;height:130px"
+          data-qr="BOOKING-FUTSAL|${esc(ticketCode(t.bookingId,t.id))}|TRX-${t.id}|${esc(t.venueName)}|${esc(t.date)}|${esc(t.startTime)}"></canvas>
+        <div class="code">${esc(ticketCode(t.bookingId,t.id))}</div>
+        <div class="trx">#TRX-${t.id}</div>
+      </div>
+    </div>
+    <div class="dashed"></div>
+    <div class="ticket-note"><span class="ic">ℹ️</span><span>Tunjukkan karcis ini (di layar atau hasil cetak) kepada petugas di lokasi. Datang minimal 15 menit sebelum jam bermain.</span></div>
+  </div>`;
+}
+
+function paymentInstructionsHtml(t){
+  let body="";
+  if(t.method==="transfer_bank"){
+    body=`
+      <div class="info-row"><span class="ic">🏦</span><span>Bank tujuan: <b>${esc(t.bankName||"-")}</b></span></div>
+      <p class="muted small" style="margin-top:6px">Nomor Virtual Account:</p>
+      <p class="va-code" style="margin:4px 0 8px">${esc(t.paymentCode||"-")}</p>
+      <p class="muted">Transfer tepat sesuai total bayar, lalu unggah bukti transfernya di bawah ini.</p>`;
+  } else if(t.method==="qris"){
+    body=`
+      <div style="text-align:center">
+        <div class="qr-box"><canvas class="qr-canvas" width="260" height="260" style="width:190px;height:190px" data-qr="${esc(t.paymentCode||("BOOKING-"+t.bookingId))}"></canvas></div>
+        <p style="font-weight:700;color:var(--slate);margin-top:10px;word-break:break-all">${esc(t.paymentCode||"-")}</p>
+        <p class="muted" style="margin-top:8px">Pindai kode QR di atas dengan GoPay, OVO, DANA, mobile banking, atau e-wallet lain, lalu unggah bukti pembayarannya.</p>
+      </div>`;
+  } else {
+    body=`<div class="info-row"><span class="ic">🏪</span><span style="line-height:1.55">Tidak perlu transfer sekarang. Datang minimal 15 menit sebelum jam bermain dan lakukan pembayaran di lokasi. Booking baru berstatus terkonfirmasi setelah admin mencatat pembayaranmu lunas.</span></div>`;
+  }
+  const rejectedNote = t.status==="rejected" && t.adminNote
+    ? `<div class="alert-red" style="margin-top:16px"><span class="ic">⛔</span><span>Catatan admin: ${esc(t.adminNote)}</span></div>` : "";
+  return `<div class="card">
+    <div class="card-head"><h2 style="flex:1">Instruksi Pembayaran</h2>${txnChip(t)}</div>
+    <p class="muted" style="margin:6px 0 16px">${esc(txnStatusDesc(t))}</p>
+    ${body}${rejectedNote}
+  </div>`;
+}
+
+function proofSectionHtml(t){
+  const isImage = t.proofName && /\.(png|jpe?g|webp)$/i.test(t.proofName) && proofPreviewUrls[t.id];
+  let proofView="";
+  if(t.proofName){
+    proofView = isImage
+      ? `<img class="proof-img" src="${proofPreviewUrls[t.id]}" alt="Bukti pembayaran" data-action="proof-zoom" data-txn="${t.id}">`
+      : `<div class="proof-file"><span class="ic" style="font-size:36px">${/\.pdf$/i.test(t.proofName)?"📕":"📎"}</span><b style="word-break:break-all">${esc(t.proofName)}</b></div>`;
+    proofView += `<p class="muted small" style="margin-top:8px">${t.status==="waiting_confirmation"
+      ? `Bukti sudah terkirim (${esc(t.proofName)}). Menunggu konfirmasi admin.`
+      : `Bukti pembayaran: ${esc(t.proofName)}`}</p>`;
+  }
+  let uploadView="";
+  if(needsUpload(t)){
+    uploadView=`
+      <div id="pickedBox" class="picked-file ${pickedProof?"":"hidden"}" style="margin-bottom:12px">
+        <span class="ic" style="color:var(--green);font-size:20px">📎</span>
+        <span id="pickedName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">${pickedProof?esc(pickedProof.name):""}</span>
+      </div>
+      <input type="file" id="proofInput" accept=".jpg,.jpeg,.png,.webp,.pdf" class="hidden">
+      <div class="btn-row">
+        <button class="btn btn-outline" id="pickProofBtn">⬆️ <span id="pickProofLabel">${pickedProof?"Ganti File":"Pilih File Bukti"}</span></button>
+        <button class="btn btn-green" id="sendProofBtn" disabled>☁️ Kirim Bukti</button>
+      </div>
+      <p class="muted small" style="margin-top:8px">Format JPG, PNG, WebP, atau PDF. Ukuran maksimal 2 MB.</p>`;
+  }
+  return `<div class="card" id="proofCard"><h2 style="margin-bottom:12px">Bukti Pembayaran</h2>${proofView}${uploadView}</div>`;
+}
+
+function renderPayment(){
+  const booking=DB.bookings.find(b=>b.id===currentBookingId);
+  const box=$("#paymentContent");
+  if(!booking){ box.innerHTML=`<div class="card"><p class="muted">Booking tidak ditemukan.</p></div>`; return; }
+  const txn=currentTxn();
+  if(txn){ payMethod=txn.method; if(txn.bankName) payBank=txn.bankName; }
+  pickedProof=null;
+  const hourly = booking.discountedHourly>0?booking.discountedHourly:booking.venuePricePerHour;
+  const subtotal = txn?txn.subtotal:hourly*booking.durationHours;
+  const fee = txn?txn.serviceFee:SERVICE_FEE;
+  const total = txn?txn.totalAmount:subtotal+fee;
+  const isAdmin = DB.user && DB.user.role==="admin";
+  const chipBooking = txn ? {...booking,status:txn.bookingStatus} : booking;
+
+  const methods=[
+    ["transfer_bank","🏦","Transfer Bank","Dapatkan nomor VA, transfer, lalu unggah bukti pembayaran."],
+    ["qris","▦","QRIS","Pindai kode QR dengan aplikasi pembayaran apa pun."],
+    ["bayar_di_tempat","🏪","Bayar di Tempat","Bayar tunai/transfer langsung di lokasi sebelum bermain."],
+  ];
+
+  box.innerHTML=`
+  <!-- Ringkasan booking -->
+  <div class="card">
+    <div class="card-head"><h2 style="flex:1">Ringkasan Booking</h2>${bookingChip(chipBooking)}</div>
+    <p style="font-weight:700;font-size:16px;margin:14px 0 6px">${esc(booking.venueName)}</p>
+    <div class="info-row"><span class="ic">📍</span><span>${esc(booking.venueLocation||"-")} • ${esc(booking.venueSurface||"-")}</span></div>
+    <div class="info-row"><span class="ic">📅</span><span>${esc(fmtTgl(booking.date))} • Mulai ${esc(booking.startTime)} • ${booking.durationHours} jam</span></div>
+    ${isAdmin&&booking.customerName?`<div class="info-row"><span class="ic">👤</span><span>Pelanggan: ${esc(booking.customerName)} (${esc(booking.customerEmail||"-")})</span></div>`:""}
+    ${booking.notes?`<div class="info-row"><span class="ic">📝</span><span>Catatan: ${esc(booking.notes)}</span></div>`:""}
+  </div>
+
+  <!-- Karcis: hanya bila sudah lunas -->
+  ${txn&&isPaidTxn(txn)?`<div class="card">${ticketHtml(txn)}</div>`:""}
+
+  <!-- Metode pembayaran -->
+  <div class="card">
+    <h2 style="margin-bottom:14px">Metode Pembayaran</h2>
+    ${methods.map(m=>`
+      <button class="method-tile${payMethod===m[0]?" sel":""}${txn?" dis":""}" data-action="pay-method" data-m="${m[0]}">
+        <span class="ic">${m[1]}</span>
+        <span><b>${m[2]}</b><span>${m[3]}</span></span>
+        <span class="radio">${payMethod===m[0]?"◉":"○"}</span>
+      </button>`).join("")}
+    ${!txn&&payMethod==="transfer_bank"?`
+      <div class="field" style="margin-top:14px">
+        <label for="bankSelect">Pilih bank tujuan</label>
+        <select id="bankSelect">${Object.keys(BANK_PREFIXES).map(b=>`<option${b===payBank?" selected":""}>${b}</option>`).join("")}</select>
+      </div>`:""}
+  </div>
+
+  ${txn?paymentInstructionsHtml(txn):""}
+  ${txn&&txn.method!=="bayar_di_tempat"?proofSectionHtml(txn):""}
+
+  ${txn&&isAdmin&&canAdminConfirm(txn)?`
+  <div class="card">
+    <h2>Konfirmasi Admin</h2>
+    <p class="muted" style="margin:8px 0 16px">Periksa bukti pembayaran pelanggan, lalu konfirmasi bila sudah benar.</p>
+    <div class="btn-row">
+      <button class="btn btn-green" data-action="admin-confirm">✓ Konfirmasi Pembayaran</button>
+      ${txn.status==="waiting_confirmation"?`<button class="btn btn-outline-red" data-action="admin-reject-open">✕ Tolak Bukti</button>`:""}
+    </div>
+  </div>`:""}
+
+  <!-- Rincian harga -->
+  <div class="card">
+    <h2 style="margin-bottom:14px">Rincian Harga</h2>
+    <div class="price-row"><span>Harga lapangan (${fmtRp(hourly)} × ${booking.durationHours} jam)</span><b>${fmtRp(subtotal)}</b></div>
+    <div class="price-row"><span>Biaya layanan</span><b>${fmtRp(fee)}</b></div>
+    <div class="price-total"><span style="font-weight:800;font-size:16px">Total Bayar</span><b>${fmtRp(total)}</b></div>
+    ${txn&&txn.status==="paid"?`<p class="alert-green-note" style="margin-top:12px"><span class="ic">✅</span> Pembayaran sudah lunas dan terkonfirmasi admin.</p>`:""}
+  </div>
+
+  ${!txn?`
+    <button class="btn btn-orange" id="createTxnBtn" style="width:100%;padding:16px">🔒 Buat Pembayaran • ${fmtRp(total)}</button>`
+  :`
+    <div class="stack-btns">
+      <button class="btn btn-green" style="padding:16px" data-action="open-transactions">🧾 Lihat Riwayat Transaksi</button>
+      <button class="btn btn-outline" data-action="back-home">Kembali</button>
+    </div>`}`;
+
+  // Gambar QR (QRIS & karcis)
+  $$("#paymentContent .qr-canvas").forEach(c=>drawQr(c, c.dataset.qr));
+
+  // Listener dinamis halaman pembayaran
+  const bankSel=$("#bankSelect");
+  if(bankSel) bankSel.addEventListener("change",()=>{ payBank=bankSel.value; });
+  const createBtn=$("#createTxnBtn");
+  if(createBtn) createBtn.addEventListener("click",()=>{
+    const t=createTransaction(booking,payMethod,payBank);
+    currentTxnId=t.id; saveDB();
+    toast("Pembayaran dibuat. Silakan selesaikan pembayaranmu.");
+    renderPayment();
+  });
+  const pickBtn=$("#pickProofBtn"), proofInput=$("#proofInput");
+  if(pickBtn&&proofInput){
+    pickBtn.addEventListener("click",()=>proofInput.click());
+    proofInput.addEventListener("change",()=>{
+      const f=proofInput.files&&proofInput.files[0];
+      if(!f) return;
+      if(f.size>2*1024*1024){ toast("Ukuran file maksimal 2 MB."); proofInput.value=""; return; }
+      pickedProof={name:f.name, size:f.size};
+      if(/\.(png|jpe?g|webp)$/i.test(f.name) && txn) proofPreviewUrls[txn.id]=URL.createObjectURL(f);
+      $("#pickedBox").classList.remove("hidden");
+      $("#pickedName").textContent=`${f.name} (${Math.round(f.size/1024)} KB)`;
+      $("#pickProofLabel").textContent="Ganti File";
+      $("#sendProofBtn").disabled=false;
+    });
+    $("#sendProofBtn").addEventListener("click",()=>{
+      if(!txn||!pickedProof) return;
+      txn.proofName=pickedProof.name; txn.proofUploadedAt=nowText();
+      txn.status="waiting_confirmation"; txn.adminNote=null;
+      syncBookingFromTxn(txn); saveDB(); pickedProof=null;
+      toast("Bukti pembayaran terkirim. Menunggu konfirmasi admin.");
+      renderPayment();
+    });
+  }
+}
+
+/* ---------- Halaman riwayat transaksi ---------- */
+function txnCardHtml(t){
+  const chips=[
+    [METHOD_ICON[t.method]||"💳", METHOD_LABEL[t.method]+(t.bankName?" • "+t.bankName:"")],
+    ["🎟️","#TRX-"+t.id],
+  ];
+  if(t.proofName) chips.push(["📎","Ada bukti"]);
+  return `<div class="txn-card" data-action="open-txn" data-id="${t.id}"><div class="in">
+    <div class="txn-top"><h3>${esc(t.venueName)}</h3>${txnChip(t)}</div>
+    <p class="muted" style="margin-top:8px">${esc(fmtTgl(t.date))} • ${esc(t.startTime)} • ${t.durationHours} jam</p>
+    ${DB.user&&DB.user.role==="admin"&&t.customerName?`<p class="muted small" style="margin-top:4px">Pelanggan: ${esc(t.customerName)} (${esc(t.customerEmail||"-")})</p>`:""}
+    <div class="meta-chips">${chips.map(c=>`<span class="meta-chip"><span class="ic">${c[0]}</span>${esc(c[1])}</span>`).join("")}</div>
+    ${isPaidTxn(t)?`
+    <div class="ticket-strip" data-action="see-ticket" data-id="${t.id}">
+      <span class="ic">🎟️</span>
+      <span style="flex:1;min-width:0">
+        <b>Karcis: ${esc(ticketCode(t.bookingId,t.id))}</b><br>
+        <span class="muted small">Sudah lunas — tunjukkan karcis ini di lokasi.</span>
+      </span>
+      <button class="btn btn-outline btn-sm" data-action="see-ticket" data-id="${t.id}">🎟️ Lihat Karcis</button>
+    </div>`:""}
+    <div class="txn-foot">
+      <span class="muted" style="flex:1">Total Bayar</span>
+      <span class="tot">${fmtRp(t.totalAmount)}</span><span class="chev">›</span>
+    </div>
+  </div></div>`;
+}
+function bookingCardHtml(b){
+  const paid=isPaidBooking(b), canPay=b.status==="pending";
+  const tStatusTxt = b.transactionStatus
+    ? `<p style="font-size:13px;font-weight:600;color:#475569;margin-top:6px">Status transaksi: ${esc(txnStatusLabel({status:b.transactionStatus,method:b.transactionMethod||"transfer_bank"}))}</p>` : "";
+  let actions="";
+  if(paid){
+    actions=`<button class="btn btn-green" data-action="open-booking-pay" data-id="${b.id}">🎟️ Lihat Karcis${b.transactionId!=null?" • "+esc(bookingTicketCode(b)):""}</button>`;
+  } else if(canPay){
+    actions=`<button class="btn btn-orange" data-action="open-booking-pay" data-id="${b.id}">${b.transactionId==null?"Bayar Sekarang":"Lihat Pembayaran"}</button>
+             <button class="btn btn-outline-red" data-action="cancel-booking" data-id="${b.id}">Batalkan</button>`;
+  }
+  return `<div class="txn-card" style="cursor:default"><div class="in">
+    <div class="txn-top"><h3>${esc(b.venueName)}</h3>${bookingChip(b)}</div>
+    <p class="muted" style="margin-top:8px">${esc(fmtTgl(b.date))} • ${esc(b.startTime)} • ${b.durationHours} jam</p>
+    ${DB.user&&DB.user.role==="admin"&&b.customerName?`<p class="muted small" style="margin-top:4px">Pelanggan: ${esc(b.customerName)} (${esc(b.customerEmail||"-")})</p>`:""}
+    ${tStatusTxt}
+    <div class="txn-foot">
+      <span style="flex:1;font-weight:800;color:var(--green)">Total • ${fmtRp(b.totalPrice)}</span>
+      ${actions}
+    </div>
+  </div></div>`;
+}
+function renderTransactions(){
+  const box=$("#transactionsContent");
+  const u=DB.user;
+  $("#txnTitle").textContent = u&&u.role==="admin" ? "Kelola Transaksi" : "Riwayat Transaksi";
+  if(!u){
+    box.innerHTML=`<div class="lock-box">
+      <div class="big ic">🔒</div><h2>Masuk terlebih dahulu</h2>
+      <p>Riwayat transaksi bersifat pribadi. Silakan masuk sebagai customer atau admin untuk melihatnya.</p>
+      <button class="btn btn-green" data-action="open-login">➡️ Masuk / Daftar</button>
+    </div>`;
+    return;
+  }
+  let body="";
+  if(showTransactionsTab){
+    const filters=[["Semua",null],["Menunggu Pembayaran","pending"],["Menunggu Konfirmasi Admin","waiting_confirmation"],["Lunas","paid"],["Bukti Ditolak","rejected"],["Dibatalkan","cancelled"]];
+    const items=myTransactions(txnFilter);
+    body=`
+      <div class="filter-chips">${filters.map(f=>`<button class="fchip${txnFilter===f[1]?" sel":""}" data-action="txn-filter" data-s="${f[1]||""}">${f[0]}</button>`).join("")}</div>
+      ${items.length? items.map(txnCardHtml).join("")
+        : `<div class="empty-box"><div class="big ic">🧾</div><h3>Belum ada transaksi</h3><p>Booking lapangan dan lakukan pembayaran untuk melihatnya di sini.</p></div>`}`;
+  } else {
+    const items=myBookings();
+    body = items.length? items.map(bookingCardHtml).join("")
+      : `<div class="empty-box"><div class="big ic">⚽</div><h3>Belum ada booking</h3><p>Cari lapangan favoritmu dan booking sekarang.</p></div>`;
+  }
+  box.innerHTML=`
+    <div class="user-head">
+      <span class="avatar" style="cursor:default">${esc(initialsOf(u.name))}</span>
+      <div>
+        <div style="font-size:18px;font-weight:800">${esc(u.name)}</div>
+        <div class="muted small">${esc(u.email)} • ${u.role==="admin"?"Admin — melihat semua transaksi":"Customer — hanya transaksimu sendiri"}</div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
+    <div class="seg" style="display:flex">
+      <button class="${showTransactionsTab?"sel":""}" style="flex:1;justify-content:center" data-action="txn-tab" data-tab="1">🧾 Transaksi</button>
+      <button class="${!showTransactionsTab?"sel":""}" style="flex:1;justify-content:center" data-action="txn-tab" data-tab="0">⚽ Booking Saya</button>
+    </div>
+    ${body}`;
+}
+
+/* ---------- Modal generik ---------- */
+let confirmCallback=null;
+function openConfirm(title,text,yesLabel,cb){
+  $("#cfTitle").textContent=title; $("#cfText").textContent=text; $("#cfYes").textContent=yesLabel;
+  confirmCallback=cb; $("#confirmModal").classList.remove("hidden");
+}
+function closeConfirm(){ $("#confirmModal").classList.add("hidden"); confirmCallback=null; }
+
+/* ---------- Event delegation global ---------- */
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-action]");
+  if(!el) return;
+  const a=el.dataset.action;
+  switch(a){
+    case "go-section": scrollToSection(el.dataset.to); break;
+    case "go-search":
+      scrollToSection("lapangan");
+      setTimeout(()=>$("#searchInput").focus(),450); break;
+    case "open-login": showView("login"); break;
+    case "back-home": showView("home"); break;
+    case "logout": doLogout(); break;
+    case "open-transactions":
+      if(!DB.user){ showView("login"); break; }
+      showView("transactions"); renderTransactions(); break;
+    case "reload-transactions": renderTransactions(); toast("Data dimuat ulang."); break;
+    case "demo-login": demoLogin(el.dataset.admin==="1"); break;
+    case "login-mode": setLoginMode(el.dataset.mode); break;
+    case "reset-filter": resetFilters(); break;
+    case "surface":
+      surface=el.dataset.s; renderSurfaceChips(); renderVenues(); break;
+    case "fav": {
+      const id=+el.dataset.venue;
+      if(favorites.has(id)){ favorites.delete(id); } else { favorites.add(id); }
+      renderVenues(); break;
+    }
+    case "booking": startBooking(venueById(+el.dataset.venue)); break;
+    case "close-booking": closeBookingModal(); break;
+    case "bm-slot": bmSlot=el.dataset.s; renderBookingModalChips(); updateEstimate(); break;
+    case "bm-dur": bmDuration=+el.dataset.h; renderBookingModalChips(); updateEstimate(); break;
+    case "copy-promo": {
+      const done=()=>toast("Kode promo FUTSAL30 berhasil disalin.");
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText("FUTSAL30").then(done,done); }
+      else done();
+      break;
+    }
+    case "car-go": goSlide(+el.dataset.i); break;
+    case "pay-method":
+      if(currentTxn()) break;
+      payMethod=el.dataset.m; renderPayment(); break;
+    case "admin-confirm": {
+      const t=currentTxn(); if(!t||!canAdminConfirm(t)) break;
+      t.status="paid"; t.paidAt=t.paidAt||nowText(); t.confirmedAt=nowText();
+      t.bookingStatus="confirmed"; syncBookingFromTxn(t); saveDB();
+      toast("Pembayaran dikonfirmasi. Booking terkonfirmasi.");
+      renderPayment(); break;
+    }
+    case "admin-reject-open": $("#rejectModal").classList.remove("hidden"); break;
+    case "close-reject": $("#rejectModal").classList.add("hidden"); break;
+    case "proof-zoom": {
+      const t=DB.transactions.find(x=>x.id===+el.dataset.txn);
+      const url=t&&proofPreviewUrls[t.id];
+      if(url) window.open(url,"_blank");
+      break;
+    }
+    case "txn-tab": showTransactionsTab=el.dataset.tab==="1"; renderTransactions(); break;
+    case "txn-filter": txnFilter=el.dataset.s||null; renderTransactions(); break;
+    case "open-txn": {
+      const t=DB.transactions.find(x=>x.id===+el.dataset.id);
+      if(t) openPayment(t.bookingId,t.id);
+      break;
+    }
+    case "see-ticket": {
+      e.stopPropagation();
+      const t=DB.transactions.find(x=>x.id===+el.dataset.id);
+      if(t) openPayment(t.bookingId,t.id);
+      break;
+    }
+    case "open-booking-pay": {
+      const b=DB.bookings.find(x=>x.id===+el.dataset.id);
+      if(b){ const t=txnByBooking(b.id); openPayment(b.id, t?t.id:null); }
+      break;
+    }
+    case "cancel-booking": {
+      const b=DB.bookings.find(x=>x.id===+el.dataset.id);
+      if(!b) break;
+      openConfirm("Batalkan Booking?",
+        `Booking di ${b.venueName} pada ${fmtTgl(b.date)} pukul ${b.startTime} akan dibatalkan beserta transaksinya (bila belum lunas).`,
+        "Ya, Batalkan", ()=>{
+          if(b.status==="confirmed"){ toast("Booking yang sudah lunas tidak dapat dibatalkan dari sini. Hubungi admin."); return; }
+          b.status="cancelled";
+          const t=txnByBooking(b.id);
+          if(t&&t.status!=="paid"){ t.status="cancelled"; t.bookingStatus="cancelled"; syncBookingFromTxn(t); }
+          saveDB(); toast("Booking berhasil dibatalkan."); renderTransactions();
+        });
+      break;
+    }
+    case "close-confirm": closeConfirm(); break;
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closeConfirm(); closeBookingModal(); $("#rejectModal").classList.add("hidden"); }
+});
+$("#carPrev").addEventListener("click",()=>goSlide(carIndex-1));
+$("#carNext").addEventListener("click",()=>goSlide(carIndex+1));
+$("#cfYes").addEventListener("click",()=>{ const cb=confirmCallback; closeConfirm(); if(cb) cb(); });
+$("#rjYes").addEventListener("click",()=>{
+  const t=currentTxn(); if(!t) return;
+  const note=$("#rjNote").value.trim()||"Bukti pembayaran tidak valid. Silakan unggah ulang bukti yang benar.";
+  t.status="rejected"; t.adminNote=note; syncBookingFromTxn(t); saveDB();
+  $("#rejectModal").classList.add("hidden");
+  toast("Pembayaran ditolak. Pelanggan diminta mengunggah ulang.");
+  renderPayment();
+});
+$("#bmConfirm").addEventListener("click",confirmBooking);
+$("#searchInput").addEventListener("input",e=>{ query=e.target.value; renderVenues(); });
+$("#searchClear").addEventListener("click",()=>{ query=""; $("#searchInput").value=""; renderVenues(); $("#searchInput").focus(); });
+$("#searchBtn").addEventListener("click",()=>$("#searchInput").blur());
+$("#sortSelect").addEventListener("change",e=>{ sortBy=e.target.value; renderVenues(); });
+$("#pwdToggle").addEventListener("click",()=>{
+  const p=$("#fPass"); const show=p.type==="password";
+  p.type=show?"text":"password"; $("#pwdToggle").textContent=show?"🙈":"👁️";
+});
+window.addEventListener("scroll",()=>{ if(currentView==="home") updateActiveNav(); },{passive:true});
+
+/* Form login/daftar (demo lokal — tanpa server) */
+$("#loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=$("#fEmail").value.trim();
+  const pass=$("#fPass").value;
+  const name=$("#fName").value.trim();
+  if(loginMode==="daftar"&&!name){ showLoginError("Nama wajib diisi"); return; }
+  if(!email){ showLoginError("Email wajib diisi"); return; }
+  if(!email.includes("@")){ showLoginError("Format email tidak valid"); return; }
+  if(!pass){ showLoginError("Kata sandi wajib diisi"); return; }
+  if(loginMode==="daftar"&&pass.length<6){ showLoginError("Minimal 6 karakter"); return; }
+  const isAdmin=/admin/i.test(email);
+  const displayName = loginMode==="daftar" ? name
+    : (email.split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())||"Pengguna");
+  DB.user={ id:isAdmin?1:2, name:displayName, email:email, role:isAdmin?"admin":"customer" };
+  saveDB(); hideLoginError();
+  toast(loginMode==="daftar"?"Akun berhasil dibuat. Selamat datang!":"Berhasil masuk.");
+  afterLogin();
+});
+
+/* ---------- Init ---------- */
+loadDB();
+buildCarousel();
+renderAuth();
+renderSurfaceChips();
+renderVenues();
+showView("home");
+</script>
+</body>
+</html>
